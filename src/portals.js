@@ -1,6 +1,8 @@
 function projectScenes(assets){
- const {max,min,sin,cos}=Math, {words,brand,names,categories}=assets, range=[0,1,2];
- const ivory='#fff5dc',pine='#112f24',dark='#071912',gold='#ffd994';
+ const {max,min}=Math,{words,brand,active,completed}=assets;
+ const count=active.length,range=active.map((_,i)=>i);
+ const names=active.map(p=>p.title),categories=active.map(p=>p.category);
+ const ivory='#fff5dc',gold='#ffd994';
  const pos=(x,y,k=1)=>`translate(${x} ${y}) scale(${k})`;
  const gp=(content,attr='')=>`<g ${attr}>${content}</g>`;
  const at=(x,y,content,k=1,attr='')=>gp(content,`transform="${pos(x,y,k)}" ${attr}`);
@@ -22,12 +24,6 @@ function projectScenes(assets){
  };
  const arrow=(x,y,c,k=1,d='up')=>at(x,y,line(d==='up'?'M-8 8L8 -8M-7 -8H8V7':d==='right'?'M-12 0H12M3 -9L12 0L3 9':'M12 0H-12M-3 -9L-12 0L-3 9',1.65,c),k);
  const round=(x,y,k,c,fill='none',d='up')=>at(x,y,dot(0,0,27,fill,`stroke="${c}" stroke-width="1.25" stroke-opacity=".72"`)+arrow(0,0,fill==='none'?c:ivory,.93,d),k);
- const pill=()=>rect(0,0,179,56,ivory,'rx="28"')+label('cta',25,34.4,18,dark)+arrow(146,28,dark,.88);
- const nav=(x,y,dir,k,c)=>button(dir,dir==='left'?'Ankstesnis projektas':'Kitas projektas',dot(x,y,max(24,30*k),'transparent')+round(x,y,k,c,'none',dir),'class="q-nav"');
- const photo=(i,x,y,w,h,ax=.5,ay=.5,k=1,attr='')=>{
-   const [u,v]=i===0?[700,467]:[883,883],s=max(w/u,h/v)*k;
-   return symbol('art'+i,x+(w-u*s)*ax,y+(h-v*s)*ay,s,attr)
- };
  function heading(W,m,y,edge,c,hasTitle=false){
    const b=m?.64:.926,r=m?.69:.918;
    let a=at(edge-1,y-27*b,brand.replaceAll('currentColor',c),b,'pointer-events="none"');
@@ -36,10 +32,6 @@ function projectScenes(assets){
    a+=button('home','Grįžti į pradžią',at(W-edge-r*148,y-r*30.5,p,r),'class="q-nav"');
    return a
  }
- function note(W,H,m,c,key='notice',align='center'){
-   return label(key,align==='center'?W/2:W-(m?20:52),H-(m?13:22),m?11:13.6,c,align==='center'?.5:1,'opacity=".82" pointer-events="none"')
- }
-
  const ink='#182719',latte='#fff2d6';
  function trim(x,y,w,h,arch=false){
    return arch?`M${x} ${y+h}V${y+h*.319}a${w/2} ${h*.319} 0 0 1 ${w} 0V${y+h}Z`:`M${x} ${y}h${w}v${h}h${-w}Z`
@@ -50,24 +42,27 @@ function projectScenes(assets){
    +gradient('beam',[[0,'#fffde0',1],[.04,'#fff4b1',.98],[.21,'#ffd17e',.5],[1,'#ffa02e',0]],'r');
  const flare=(x,y,k)=>at(x,y,rect(-39,-39,78,78,'url(#shine)')+rect(-90,-2,180,4,'url(#beam)')+rect(-2,-30,4,60,'url(#beam)'),k);
 
- // A neutral state has three equal panels. Each nonzero weight interpolates
- // toward the selected layout without altering the total area or the gutters.
+ // Interpolate from equal panels to the highlighted layout.
+ const lettering=(text,vector,color)=>{
+   if(vector)return {width:vector[0],markup:vector[1].replaceAll('currentColor',color)};
+   const width=text.length*53;
+   return {width,markup:`<text fill="${color}" font-family="DMSans,sans-serif" font-size="100" textLength="${width}" lengthAdjust="spacingAndGlyphs">${esc(text)}</text>`};
+ };
  const target=index=>range.map(i=>+(i===index));
  const attrs=(name,state)=>`id="${name}" `+Object.entries(state[name]).map(([a,b])=>`${a}="${b}"`).join(' ');
  function layout(W,H,m,amounts){
    const f=m?min(1,H/769):min(W/1536,H/830),edge=m?21:.043*W;
    const top=m&&available?viewProps(W,H,m).top:H*.196,gap=m?12*f:.013*W;
-   const span=m?(available?H*.933-top:H*.737)-2*gap:W-3*gap;
-   const sum=amounts[0]+amounts[1]+amounts[2];
-   const small=m?.22:.247;
+   const span=m?(available?H*.933-top:H*.737)-(count-1)*gap:W-count*gap;
+   const sum=amounts.reduce((a,b)=>a+b,0);
+   const small=count===2?(m?.35:.36):(m?.22:.247);
    const state={},cards=[];
    const leading=m?top:gap*.5;
    let cursor=leading;
    for(const i of range){
-     const u=amounts[i],share=(1-sum)/3+small*sum+(1-3*small)*u;
-     const length=sum===0?(m?span/3:W/3-gap):span*share;
-     const x=m?edge:sum===0?i*W/3+gap*.5:cursor;
-     const y=m?(sum===0?top+(length+gap)*i:cursor):0;
+     const u=amounts[i],share=(1-sum)/count+small*sum+(1-count*small)*u;
+     const length=span*share;
+     const x=m?edge:cursor,y=m?cursor:0;
      const w=m?W-2*edge:length,h=m?length:H;
      cursor+=length+gap;
      cards.push({x,y,w,h});
@@ -76,23 +71,25 @@ function projectScenes(assets){
      const shape=m?trim(x,y,w,h):`M${x} ${y}L${x+w} 0V${H}H${x}Z`;
      const ty=m?y+h-33*f:H*.808,tx=m?x+25:c;
      const ax=m?x+w-38*f:c,ay=m?ty-11*f:H*.869,ar=m?.72*f:f;
-     const [pw,ph]=i?[883,883]:[700,467];
+     const [pw,ph]=active[i].photos[0].size;
      const ih=m?h:H*.82;
-     const scale=max(w/pw,ih/ph),fx=[.205,.09,.84][i],fy=m?(i===0?.37:.43):.4;
+     const scale=max(w/pw,ih/ph)*(count===1?1+.045*u:1);
+     const fx=active[i].focus??.5,fy=m?.4:.45;
      const py=(m?y:H*.106)+(ih-ph*scale)*fy;
      state['maskPath'+i]={d:shape};
      state['photoImg'+i]={transform:pos(x+(w-pw*scale)*fx,py,scale)};
      state['veil'+i]={x,y,width:w,height:h};
-     if(m)state['wash'+i]={x,y,width:w,height:h,opacity:(i===0?.52:.37)*Math.max(0,sum-u)};
+     if(m)state['wash'+i]={x,y,width:w,height:h,opacity:.46*Math.max(0,sum-u)};
      state['lineFrame'+i]={d};
-     const fs=m?30*f:min(47*f,(w-30-32*f)/7.047);
-     const cat=(m?11.2:14)*f;
-     state['tag'+i]={transform:pos(tx-(m?0:words['cat'+i][1]*.5*cat/100),ty-(m?33:51)*f,cat/100)};
-     state['name'+i]={transform:pos(tx-(m?0:words['n'+i][1]*.5*fs/100),ty,fs/100)};
+     const room=m?w-85*f:w-30-32*f;
+     const fs=min((m?30:47)*f,100*room/titles[i].width);
+     const cat=min((m?11.2:14)*f,100*room/tags[i].width);
+     state['tag'+i]={transform:pos(tx-(m?0:tags[i].width*.5*cat/100),ty-(m?33:51)*f,cat/100)};
+     state['name'+i]={transform:pos(tx-(m?0:titles[i].width*.5*fs/100),ty,fs/100)};
      if(!m)state['pin'+i]={transform:pos(c,H*.59)};
      state['arrowBase'+i]={transform:pos(ax,ay,ar)};
      state['arrowLight'+i]={transform:pos(ax,ay,ar)};
-     state['light'+i]={opacity:i===0?max(0,1-amounts[1]-amounts[2]):u};
+     state['light'+i]={opacity:i===0?max(0,1-sum+u):u};
      state['spark'+i]={transform:pos(m?x+6:c,m?y+6:H*.59,m?f*.8:f*1.45)};
      for(let j=0;j<4;j++)state['rim'+i+j]={d};
      // The hit area excludes the heading, footer and light spilling from a frame.
@@ -110,8 +107,8 @@ function projectScenes(assets){
      let g=`<clipPath id="pane${i}"><path ${get('maskPath'+i)}/></clipPath>`;
      g+=`<g clip-path="url(#pane${i})"><use xlink:href="#art${i}" ${get('photoImg'+i)}/><rect fill="url(#panels)" ${get('veil'+i)}/>${m?`<rect fill="url(#shade)" ${get('wash'+i)}/>`:''}</g>`;
      g+=`<path fill="none" stroke="#ffe7b9" stroke-width="1.25" opacity=".61" ${get('lineFrame'+i)}/>`;
-     g+=gp(words['cat'+i][2].replaceAll('currentColor',gold),get('tag'+i));
-     g+=gp(words['n'+i][2].replaceAll('currentColor',ivory),get('name'+i));
+     g+=gp(tags[i].markup,get('tag'+i));
+     g+=gp(titles[i].markup,get('name'+i));
      if(!m){
        let pin=line('M0 0V'+(H*.718-H*.59),1.3,latte,opacity(.8));
        pin+=dot(0,0,16*f,ink,`fill-opacity=".56" stroke="${latte}"`)+dot(0,0,5*f,ivory);
@@ -125,7 +122,7 @@ function projectScenes(assets){
      glow+=gp(rect(-39,-39,78,78,'url(#shine)')+rect(-90,-2,180,4,'url(#beam)')+rect(-2,-30,4,60,'url(#beam)'),get('spark'+i));
      g+=gp(glow,get('light'+i));
      const zone=`<rect class="zone" fill="#000" fill-opacity="0" ${get('zone'+i)}/>`;
-     a+=button('view'+i,'Peržiūrėti. '+names[i],gp(g,'pointer-events="none"')+zone,`data-choice="${i}" class="portal" aria-haspopup="dialog"`)
+     a+=`<a data-command="view${i}" href="#projektai/${active[i].slug}" aria-label="Peržiūrėti. ${esc(names[i])}" data-choice="${i}" class="portal">${gp(g,'pointer-events="none"')}${zone}</a>`
    }
    if(!m){
      a+=gradient('ceiling',[[0,'#051711',1],[.36,'#051711',1],[.66,'#051711',.53],[1,'#051711',0]]);
@@ -133,23 +130,24 @@ function projectScenes(assets){
      a+=gradient('floor',[[0,'#051711',0],[1,'#051711',1]]);
      a+=rect(0,H*.92,W,H*.08,'url(#floor)','pointer-events="none"')
    }
-   return a+note(W,H,m,ivory,'temp')
+   return a
  }
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const safeImage=src=>typeof src==='string'&&/^(data:image\/(?:jpeg|png|webp|avif);base64,|\.?\.?\/|https:\/\/)/i.test(src);
- const completed=(assets.completed||[]).filter(p=>p&&p.title&&Array.isArray(p.photos)).map((p,j)=>({
-    ...p,photos:p.photos.filter(ph=>ph&&ph.size?.length===2&&ph.size.every(q=>Number(q)>0)&&(safeImage(ph.src)||p.demo&&/^albumArt[0-2]$/.test(ph.photo))).map((ph,l)=>({
-     ...ph,photo:p.demo?ph.photo:'completedPhoto'+j+'_'+l,title:ph.title||('Nuotrauka '+(l+1))
-    }))
- })).filter(p=>p.photos.length);
- const available=completed.length>0, single=completed.length===1,demo=available&&completed[0].demo;
+ const titles=active.map(p=>lettering(p.title,p.nameLabel,ivory));
+ const tags=active.map(p=>lettering(p.category.toUpperCase(),p.tagLabel,gold));
+ const available=completed.length>0,single=completed.length===1;
+ completed.forEach((p,j)=>p.photos.forEach((ph,l)=>{
+   ph.photo='completedPhoto'+j+'_'+l;
+   ph.title=ph.title||('Nuotrauka '+(l+1))
+ }));
+ const image=(id,ph)=>`<image id="${id}" width="${Number(ph.size[0])}" height="${Number(ph.size[1])}" xlink:href="${esc(ph.src)}"/>`;
+ const images='<defs>'+active.map((p,i)=>image('art'+i,p.photos[0])).join('')+
+   completed.flatMap(p=>p.photos).map(ph=>image(ph.photo,ph)).join('')+'</defs>';
  const albums=!available?[]:single?completed[0].photos:completed.map(p=>({...p.photos[0],title:p.title}));
  const albumTarget=i=>albums.map((_,k)=>+(i===k));
  const fmt=n=>String(n).padStart(2,'0');
  const titleText=(s,x,y,fs,c,w,align=0)=>`<text x="${x}" y="${y}" font-family="DMSans,sans-serif" font-size="${min(fs,1.81*w/max(1,s.length))}" letter-spacing="-.036em" fill="${c}" text-anchor="${align?'end':'start'}">${esc(s)}</text>`;
- const titleFor=(i,x,y,fs,c,w,cover=false)=>demo?label('album'+i,x,y,fs,c):titleText(single&&cover?completed[0].title:albums[i].title,x,y,fs,c,w);
- const archiveImages=()=>available&&!demo?'<defs>'+completed.flatMap(p=>p.photos).map(ph=>`<image id="${ph.photo}" width="${Number(ph.size[0])}" height="${Number(ph.size[1])}" xlink:href="${esc(ph.src)}"/>`).join('')+'</defs>':'';
-
+ const titleFor=(i,x,y,fs,c,w,cover=false)=>titleText(single&&cover?completed[0].title:albums[i].title,x,y,fs,c,w);
  const viewProps=(W,H,m)=>{
    const edge=m?21:.043*W;
    const f=m?min(1,H/740):min(H/840,W/1536);
@@ -243,7 +241,6 @@ function projectScenes(assets){
    cover+=flare(a0,b0,m?.86:1.04*k);
    const cx=x+(m?23:54*k),bottom=y+h-(m?30:59*k);
    const size=m?min(30,h*.13):min(61*k,w/9);
-   if(demo)cover+=label('sample',cx,bottom-size*1.26,m?10.4:15*k,gold);
    for(const [i,item] of albums.entries()){
      const project=completed[single?0:i];
      const meta=[project.location,project.year].filter(Boolean).join('  ·  ');
@@ -258,7 +255,7 @@ function projectScenes(assets){
    for(const i of albums.keys()){
      const dy=headingY-(m?3:7*f);
      const cnt=fmt(i+1)+'  /  '+fmt(albums.length);
-     a+=gp(albums.length===3?label('count'+i,ix+iw,dy,m?12:16*f,gold,1):titleText(cnt,ix+iw,dy,m?14:20*f,gold,iw*.3,1),get('ordinal'+i))
+     a+=gp(titleText(cnt,ix+iw,dy,m?14:20*f,gold,iw*.3,1),get('ordinal'+i))
    }
    for(const [i,album] of albums.entries()){
      const r=rows[i],sy=offset+(i%3)*step;
@@ -282,19 +279,19 @@ function projectScenes(assets){
      a+=button('prevSet','Ankstesni įrašai',dot(ix+26,y,25*s,'transparent')+round(ix+26,y,s,ivory,'none','left'),'class="q-nav"');
      a+=button('nextSet','Kiti įrašai',dot(ix+iw-26,y,25*s,'transparent')+round(ix+iw-26,y,s,ivory,'none','right'),'class="q-nav"')
    }
-   return a+(demo?note(W,H,m,ivory,m?'examplesMobile':'examples'):'')
+   return a
  }
  function paint(W,H,m,amounts,past=0,photos=albumTarget(0)){
    if(!available){
      const edge=m?21:.043*W;
      const orig=heading(W,m,m?38:64,edge,ivory)+label('title',W*.5,m?H*.16:H*.167,m?min(40,H*.056):min(100,H*.11),ivory,.5,'pointer-events="none"');
-     return glows()+portals(W,H,m,amounts)+orig
+     return images+glows()+portals(W,H,m,amounts)+orig
    }
    const state=sections(W,H,m,past).state;
-   return glows()+archiveImages()+rect(0,0,W,H,'#051711')+
+   return images+glows()+rect(0,0,W,H,'#051711')+
      gp(portals(W,H,m,amounts),attrs('pageNow',state))+
      gp(shelf(W,H,m,photos),attrs('pagePast',state))+common(W,H,m,past)
  }
- return {layout,paint,target,names,categories,albums,sections,archiveLayout,available,completed,single,albumTarget,demo}
+ return {layout,paint,target,names,categories,albums,sections,archiveLayout,available,completed,single,albumTarget,active,brand}
 }
 

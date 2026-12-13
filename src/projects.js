@@ -8,7 +8,11 @@ function setupReview(scene){
  const live=()=>!inside.hidden&&!inside.inert&&!picture.open;
  const nearest=e=>e.target.closest?.('[data-command]');
  const indexOf=g=>g?.hasAttribute('data-choice')?Number(g.dataset.choice):-1;
- const wrap=i=>(i+3)%3;
+ const count=names.length;
+ const detail=id('detail');
+ let project=null;
+ id('toHome').querySelector('svg').innerHTML=scene.brand;
+
  let W,H,m,lastW=0,lastH=0,frameId=0,press,ignoreClick=0,zoom;
  let expanded=-1,active=0,weights=scene.target(-1),input='';
 
@@ -71,18 +75,18 @@ function setupReview(scene){
    choose(index);
    const album=completed[single?0:selected],photos=album.photos;
    savedPhoto=single?selected:(sub+photos.length)%photos.length;
-   const ph=photos[savedPhoto],art=id(ph.photo);
-   id('bigPic').src=art.getAttribute('xlink:href')||art.getAttribute('href');
+   showPhoto(album,savedPhoto)
+ }
+ function showPhoto(album,index){
+   const {photos}=album,ph=photos[index];
+   id('bigPic').src=ph.src;
    id('bigPic').alt=ph.alt||ph.title;
-   id('picTitle').textContent=album.demo?ph.title:album.title;
-   const number=String(savedPhoto+1).padStart(2,'0')+' / '+String(photos.length).padStart(2,'0');
-   id('picCopy').textContent=[album.demo?album.title:ph.title,number].join('   ·   ');
-   id('picCredit').textContent=album.demo?'Archyvo maketas. Iliustracija sukurta dirbtiniu intelektu.':[album.location,album.year].filter(Boolean).join(' · ');
-   id('prevPic').setAttribute('aria-label','Ankstesnis vaizdas');
-   id('nextPic').setAttribute('aria-label','Kitas vaizdas');
+   id('picTitle').textContent=album.title;
+   const number=String(index+1).padStart(2,'0')+' / '+String(photos.length).padStart(2,'0');
+   id('picCopy').textContent=[ph.title||ph.alt,number].join('   ·   ');
+   id('picCredit').textContent=album.credit||[album.location,album.year].filter(Boolean).join(' · ');
    id('prevPic').hidden=id('nextPic').hidden=photos.length===1;
    if(!picture.open){
-     picture.classList.toggle('approach',false);
      picture.showModal();id('hidePic').focus();
      if(!still())picture.animate?.([{opacity:0,transform:'scale(.966)'},{opacity:1,transform:'scale(1)'}],{duration:330,easing:'ease-out'})
    }else if(!still())id('bigPic').animate?.([{opacity:.55},{opacity:1}],{duration:245,easing:'ease-out'})
@@ -105,8 +109,8 @@ function setupReview(scene){
  function describe(){
    for(const g of design.querySelectorAll('[data-choice]')){
      const i=indexOf(g);
-     g.setAttribute('aria-label',(input==='touch'&&expanded!==i?'Išplėsti. ':'Peržiūrėti. ')+names[i]);
-     g.setAttribute('aria-expanded',String(i===expanded));
+     g.setAttribute('aria-label',(count>1&&input==='touch'&&expanded!==i?'Išplėsti. ':'Peržiūrėti. ')+names[i]);
+     if(count>1)g.setAttribute('aria-expanded',String(i===expanded));
    }
    id('announcement').textContent=expanded<0?'':names[expanded]+'. '+categories[expanded]
  }
@@ -157,10 +161,10 @@ function setupReview(scene){
  }
  function bringForward(){
    const enabled=!!stage.animate&&!still();
-   picture.classList.toggle('approach',enabled);
+   detail.classList.toggle('approach',enabled);
    if(!enabled)return;
    const card=scene.layout(W,H,m,weights).cards[active];
-   const x=(card.x+card.w*.5)/W,y=(card.y+card.h*.45)/H,factor=m?2.1:Math.min(3.37,W/card.w*1.05);
+   const x=(card.x+card.w*.5)/W,y=(card.y+card.h*.45)/H,factor=count===1?1.26:m?2.1:Math.min(3.37,W/card.w*1.05);
    const css=`translate(${(0.5-x)*100}%,${(0.5-y)*100}%) scale(${factor})`;
    zoom?.cancel();
    frame.classList.toggle('approach',true);
@@ -169,26 +173,53 @@ function setupReview(scene){
      {transformOrigin:`${x*100}% ${y*100}%`,transform:css}
    ],{duration:900,fill:'forwards',easing:'cubic-bezier(.58,.02,.2,1)'})
  }
- const text=[
-   'Gyvenamasis kvartalas · Kanuto Rusecko g., Paneriai, Vilnius',
-   'Žemės sklypas, skirtas komercinei veiklai.',
-   'Žemės sklypas, skirtas gyvenamųjų namų statybai.'
- ];
- function view(index){
-   id('prevPic').hidden=id('nextPic').hidden=false;
-   id('prevPic').setAttribute('aria-label','Ankstesnis projektas');id('nextPic').setAttribute('aria-label','Kitas projektas');
-   active=wrap(index);
-   const art=id('art'+active);
-   id('bigPic').src=art.getAttribute('xlink:href')||art.getAttribute('href');
-   id('bigPic').alt=names[active];
-   id('picTitle').textContent=names[active];id('picCopy').textContent=text[active];
-   id('picCredit').textContent=active===0?'Nuotrauka iš „Aruodas.lt“ skelbimo Nr. 2-1800552. Tik maketui.':'Laikina iliustracija, sukurta dirbtiniu intelektu. Tikro sklypo nuotrauka bus pateikta vėliau.';
-   if(!picture.open){
-     select(active);
-     bringForward();picture.showModal();id('hidePic').focus()
+ function displayShot(index){
+   const {photos}=project;
+   savedPhoto=(index+photos.length)%photos.length;
+   const shot=photos[savedPhoto];
+   id('detailPhoto').src=shot.src;
+   id('detailPhoto').alt=shot.alt;
+   for(const [i,button] of Array.from(id('thumbs').children).entries()){
+     button.setAttribute('aria-pressed',String(i===savedPhoto))
    }
+   if(picture.open)showPhoto(project,savedPhoto)
  }
+ function open(index,animateEntry){
+   active=index;
+   project=scene.active[index];
+   if(section)switchMode(0);
+   select(index,!animateEntry);
+   if(animateEntry)bringForward();
+   inside.inert=true;
+   id('category').textContent=project.category;
+   id('detailTitle').textContent=project.title;
+   id('description').textContent=project.description;
+   id('location').hidden=!project.location;
+   id('location').querySelector('span').textContent=project.location;
+   const thumbs=id('thumbs');
+   thumbs.replaceChildren();
+   project.photos.forEach((photo,i)=>{
+     const button=document.createElement('button'),img=document.createElement('img');
+     img.src=photo.src;img.alt=photo.alt;
+     button.append(img);button.onclick=()=>displayShot(i);
+     thumbs.append(button)
+   });
+   displayShot(0);
+   detail.hidden=false;detail.scrollTop=0;
+   id('detailTitle').focus({preventScroll:true})
+ }
+ function close(){
+   if(!project)return;
+   project=null;detail.hidden=true;inside.inert=false;
+   detail.classList.toggle('approach',false);
+   frame.classList.toggle('approach',false);
+   zoom?.cancel();zoom=null;
+   select(input==='mouse'?-1:active,true);
+   design.querySelector('[data-choice="'+active+'"]')?.focus({preventScroll:true})
+ }
+ id('zoomShot').onclick=()=>showPhoto(project,savedPhoto);
  function shift(delta){
+   if(project){displayShot(savedPhoto+delta);return}
    if(section){
      if(picture.open){
        if(single)photoAt(selected+delta);
@@ -199,8 +230,8 @@ function setupReview(scene){
      }
      return
    }
-   if(picture.open){view(active+delta);return}
-   const next=expanded<0?(delta>0?0:2):wrap(expanded+delta);
+   if(count===1)return;
+   const next=expanded<0?(delta>0?0:count-1):(expanded+delta+count)%count;
    select(next);
    if(input==='keyboard')design.querySelector('[data-choice="'+next+'"]')?.focus({preventScroll:true})
  }
@@ -211,8 +242,8 @@ function setupReview(scene){
    if(g?.dataset.command==='current')return;
    if(g?.dataset.command==='home'){select(-1);window.goHome?.();return}
    const i=indexOf(g);
-   if(i===-1||touch&&expanded!==i)select(i);
-   else view(i)
+   if(i===-1||count>1&&touch&&expanded!==i)select(i);
+   else window.openProject(scene.active[i].slug)
  }
  stage.addEventListener('pointermove',e=>{
    if(!live()||e.pointerType==='touch'||(e.pointerType==='pen'&&e.buttons))return;
@@ -226,6 +257,8 @@ function setupReview(scene){
  window.addEventListener('blur',()=>{if(live()&&input==='mouse')select(-1)});
  stage.addEventListener('pointerdown',e=>{input=e.pointerType==='touch'?'touch':'mouse'});
  stage.addEventListener('click',e=>{
+   if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+   e.preventDefault();
    if(performance.now()<ignoreClick)return;
    const touch=e.pointerType==='touch'||(!e.pointerType&&(input==='touch'||!input&&!hover.matches));
    input=touch?'touch':'mouse';
@@ -261,7 +294,7 @@ function setupReview(scene){
    },{passive:true});
    el.addEventListener('touchcancel',()=>{press=null})
  }
- swipe(stage);swipe(picture.querySelector('.media'));
+ swipe(id('zoomShot'));swipe(stage);swipe(picture.querySelector('.media'));
  id('prevPic').onclick=()=>shift(-1);id('nextPic').onclick=()=>shift(1);id('hidePic').onclick=()=>picture.close();
  picture.addEventListener('click',e=>{
    if(e.target!==picture)return;
@@ -269,17 +302,18 @@ function setupReview(scene){
    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)picture.close()
  });
  picture.addEventListener('close',()=>{
-   frame.classList.toggle('approach',false);
-   zoom?.cancel();zoom=null;
-   if(section){
-     if(input==='keyboard')id('albumLink'+selected)?.focus({preventScroll:true});
-     return
-   }
-   if(input==='keyboard')design.querySelector('[data-choice="'+active+'"]')?.focus({preventScroll:true});
-   select(input==='mouse'?-1:active)
+   if(!project&&section&&input==='keyboard'&&live())id('albumLink'+selected)?.focus({preventScroll:true})
  });
  document.addEventListener('keydown',e=>{
-   if(inside.hidden||inside.inert||e.altKey||e.ctrlKey||e.metaKey||e.defaultPrevented)return;
+   if(e.altKey||e.ctrlKey||e.metaKey||e.defaultPrevented||dlg.open)return;
+   if(project){
+     if(e.key==='Escape'&&!picture.open){e.preventDefault();window.enterCube()}
+     if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+       e.preventDefault();shift(e.key==='ArrowRight'?1:-1)
+     }
+     return
+   }
+   if(inside.hidden||inside.inert)return;
    if(e.key==='Tab')input='keyboard';
    if(!picture.open&&section&&e.key==='Escape'){
      e.preventDefault();input='keyboard';switchMode(0);return
@@ -290,13 +324,14 @@ function setupReview(scene){
    if(e.key==='ArrowRight'||e.key==='ArrowLeft'||(!picture.open&&m&&(e.key==='ArrowUp'||e.key==='ArrowDown'))){
      e.preventDefault();input='keyboard';shift(e.key==='ArrowRight'||e.key==='ArrowDown'?1:-1);return
    }
-   if(!picture.open&&e.key==='Escape'&&expanded!==-1){
+   if(count>1&&!picture.open&&e.key==='Escape'&&expanded!==-1){
      e.preventDefault();select(-1)
    }
  });
  if(typeof ResizeObserver==='function')new ResizeObserver(()=>paint()).observe(frame);
  window.addEventListener('resize',()=>paint());
  window.fitReview=paint;
- paint()
+ paint();
+ return {projects:scene.active,open,close}
 }
 

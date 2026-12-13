@@ -23,20 +23,42 @@
 <div class="place" role="img" aria-label="Vilnius, Lietuva"><svg viewBox="0 0 218 23" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><g transform="translate(0 1) scale(1)" ><g transform="translate(0 0) scale(0.94)" ><path d="M21 11a10 10 0 1 1-20 0a10 10 0 1 1 20 0 M1 11H21M11 1C4 6 4 16 11 21C18 16 18 6 11 1" fill="none" stroke="#fff3d4" stroke-width="1.25"/></g><path fill="#fff3d4" d="M40.75 16.0 37.41 5.5H38.76L41.5 14.37L44.24 5.5H45.61L42.25 16.0ZM48.46 16.0V14.9H50.84V6.6H48.46V5.5H54.49V6.6H52.11V14.9H54.49V16.0ZM58.26 16.0V5.5H59.52V14.86H64.84V16.0ZM67.78 16.0V5.5H69.07L73.84 13.79V5.5H75.08V16.0H73.78L69.01 7.71V16.0ZM78.38 16.0V14.9H80.77V6.6H78.38V5.5H84.41V6.6H82.03V14.9H84.41V16.0ZM91.36 16.18Q90.31 16.18 89.49 15.75Q88.67 15.31 88.2 14.42Q87.73 13.53 87.73 12.18V5.5H88.99V12.22Q88.99 13.57 89.65 14.3Q90.31 15.04 91.39 15.04Q92.47 15.04 93.11 14.3Q93.76 13.57 93.76 12.22V5.5H95.02V12.18Q95.02 13.53 94.54 14.42Q94.06 15.31 93.23 15.75Q92.41 16.18 91.36 16.18ZM101.45 16.18Q100.34 16.18 99.53 15.76Q98.71 15.34 98.27 14.59Q97.82 13.84 97.81 12.84H99.13Q99.14 13.73 99.74 14.39Q100.33 15.04 101.45 15.04Q102.49 15.04 103.05 14.54Q103.61 14.04 103.61 13.33Q103.61 12.75 103.34 12.35Q103.07 11.95 102.47 11.64Q101.86 11.34 100.84 11.0Q99.4 10.57 98.74 9.82Q98.08 9.07 98.08 7.96Q98.08 7.21 98.47 6.61Q98.86 6.01 99.59 5.67Q100.33 5.32 101.38 5.32Q102.37 5.32 103.11 5.69Q103.85 6.05 104.27 6.71Q104.68 7.38 104.68 8.23H103.36Q103.36 7.81 103.13 7.41Q102.91 7.0 102.46 6.73Q102.01 6.46 101.32 6.46Q100.49 6.46 99.94 6.86Q99.38 7.26 99.38 7.95Q99.38 8.47 99.63 8.83Q99.88 9.19 100.45 9.48Q101.02 9.78 101.99 10.11Q102.91 10.41 103.56 10.8Q104.21 11.2 104.57 11.79Q104.92 12.37 104.92 13.24Q104.92 14.1 104.48 14.75Q104.05 15.41 103.27 15.8Q102.49 16.18 101.45 16.18ZM109.28 17.83 110.6 13.79H112.27L110.48 17.83ZM128.08 16.0V5.5H129.34V14.86H134.66V16.0ZM138.23 16.0V14.9H140.62V6.6H138.23V5.5H144.26V6.6H141.88V14.9H144.26V16.0ZM148.01 16.0V5.5H154.57V6.64H149.27V10.13H154.12V11.28H149.27V14.86H154.57V16.0ZM160.57 16.0V6.64H157.75V5.5H164.65V6.64H161.83V16.0ZM171.16 16.18Q170.11 16.18 169.29 15.75Q168.47 15.31 168.0 14.42Q167.53 13.53 167.53 12.18V5.5H168.79V12.22Q168.79 13.57 169.45 14.3Q170.11 15.04 171.19 15.04Q172.27 15.04 172.91 14.3Q173.56 13.57 173.56 12.22V5.5H174.82V12.18Q174.82 13.53 174.34 14.42Q173.86 15.31 173.03 15.75Q172.21 16.18 171.16 16.18ZM180.4 16.0 177.05 5.5H178.4L181.15 14.37L183.89 5.5H185.26L181.9 16.0ZM187.12 16.0 190.4 5.5H191.86L195.13 16.0H193.75L192.98 13.39H189.26L188.5 16.0ZM191.09 7.27 189.58 12.34H192.67L191.15 7.27Z"/></g></svg></div>
 </div>
 <section id="inside" hidden inert aria-labelledby="showTitle">
-<h2 class="sr" id="showTitle">Mūsų projektai</h2>
+<h2 class="sr" id="showTitle" tabindex="-1">Mūsų projektai</h2>
 <div id="windowFrame">
- <svg id="stage" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="group" aria-label="Mūsų projektai" viewBox="0 0 1536 960">
-  <defs><image id="art0" width="700" height="467" xlink:href="data:image/jpeg;base64,{{base64:assets/gureliu-slenis.jpg}}"/><image id="art1" width="883" height="883" xlink:href="data:image/jpeg;base64,{{base64:assets/commercial.jpg}}"/><image id="art2" width="883" height="883" xlink:href="data:image/jpeg;base64,{{base64:assets/residential.jpg}}"/></defs>
-  <g id="design">{{src/portals.svg.inc}}</g>
+ <svg id="stage" tabindex="-1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="group" aria-label="Mūsų projektai" viewBox="0 0 1536 960">
+  <g id="design"></g>
  </svg>
 </div>
 <div class="sr" id="announcement" aria-live="polite"></div>
 </section>
 
+<article id="detail" hidden aria-labelledby="detailTitle">
+  <header>
+    <a href="#" id="toHome" aria-label="Green Estate. Pradžia"><svg viewBox="0 0 253 54" aria-hidden="true"></svg></a>
+    <a href="#projektai" id="toProjects"><span aria-hidden="true">←</span> Mūsų projektai</a>
+  </header>
+  <div class="detailBody">
+    <div class="story">
+      <p id="category"></p>
+      <h2 tabindex="-1" id="detailTitle"></h2>
+      <p id="description"></p>
+      <p id="location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span></span></p>
+      <button data-do="contact" aria-haspopup="dialog">Susisiekti <span aria-hidden="true">↗</span></button>
+    </div>
+    <section class="shots" aria-label="Galerija">
+      <button id="zoomShot" aria-label="Padidinti nuotrauką" aria-haspopup="dialog">
+        <img id="detailPhoto" alt="">
+        <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></span>
+      </button>
+      <div class="thumbnails"><span>Galerija</span><div id="thumbs"></div></div>
+    </section>
+  </div>
+</article>
+
 <button type="button" id="motion" hidden aria-label="Pristabdyti animaciją"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#14231e" fill-opacity=".72" stroke="#fff3d4" stroke-opacity=".65"/><path class="stop" d="M20.5 17V31 M27.5 17V31" stroke="#fff3d4" stroke-width="2.1"/><path class="go" d="M19 15L33 24L19 33Z" fill="#fff3d4"/></svg></button>
 </main>
 <img id="unlit" alt="" hidden src="data:image/png;base64,{{base64:assets/oak-flight.png}}">
-<dialog aria-labelledby="heading"><button id="close" aria-label="Uždaryti">×</button><small>Green Estate UAB</small><h2 id="heading"></h2><p></p><div id="current" hidden><em>GYVENAMASIS KVARTALAS</em><h3>Gurelių slėnis</h3><span>Kanuto Rusecko g., Paneriai, Vilnius</span></div><nav aria-label="Meniu"></nav></dialog>
+<dialog aria-labelledby="heading"><button id="close" aria-label="Uždaryti">×</button><small>Green Estate UAB</small><h2 id="heading"></h2><p></p><div id="contacts"></div><nav aria-label="Meniu"></nav></dialog>
 <dialog id="picture" aria-labelledby="picTitle">
   <div class="media">
     <img id="bigPic" alt="">
@@ -45,12 +67,13 @@
   <div class="galleryInfo">
     <div aria-live="polite"><h2 id="picTitle"></h2><p id="picCopy"></p><small id="picCredit"></small></div>
     <div class="prevNext">
-      <button id="prevPic" type="button" aria-label="Ankstesnis projektas"><svg viewBox="0 0 32 32" stroke="currentColor" stroke-width="1.65" fill="none"><path d="M27 16H5M15 6L5 16L15 26"/></svg></button>
-      <button id="nextPic" type="button" aria-label="Kitas projektas"><svg viewBox="0 0 32 32" stroke="currentColor" stroke-width="1.65" fill="none"><path d="M5 16H27M17 6L27 16L17 26"/></svg></button>
+      <button id="prevPic" type="button" aria-label="Ankstesnė nuotrauka"><svg viewBox="0 0 32 32" stroke="currentColor" stroke-width="1.65" fill="none"><path d="M27 16H5M15 6L5 16L15 26"/></svg></button>
+      <button id="nextPic" type="button" aria-label="Kita nuotrauka"><svg viewBox="0 0 32 32" stroke="currentColor" stroke-width="1.65" fill="none"><path d="M5 16H27M17 6L27 16L17 26"/></svg></button>
     </div>
   </div>
 </dialog>
 
 <script>
-{{src/menu.js}}{{src/foliage.js}}{{src/sunlight.js}}{{src/flight.js}}{{src/portals.js}}{{src/projects.js}}setupReview(projectScenes({{src/projects.json}}));
+const contacts={{src/contacts.json}};
+{{src/menu.js}}{{src/foliage.js}}{{src/sunlight.js}}{{src/flight.js}}{{src/portals.js}}{{src/projects.js}}const review=setupReview(projectScenes({{src/projects.json}}));
 {{src/navigation.js}}</script><template>{{src/OFL-Manrope.txt}}</template><template>{{src/OFL-DM-Sans.txt}}</template></body></html>
