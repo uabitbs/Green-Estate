@@ -1,53 +1,65 @@
 # Green Estate
 
-Interaktyvus „Green Estate“ svetainės prototipas lietuvių kalba. Pagrindiniame puslapyje juda ąžuolo lapai ir saulės spinduliai. Paspaudus **Mūsų projektai**, kamera priartėja prie medžio ir pro šviečiantį kubą patenkama į trijų projektų panoramą. Mygtukas **Grįžti** veda atgal.
+„Green Estate“ svetainė lietuvių kalba. Paspaudus **Mūsų projektai**, kamera pro šviečiantį kubą priartėja prie „Gurelių slėnio“ panoramos. Kompiuteryje užvedus pelę vaizdas švelniai priartėja. Telefone vieno palietimo pakanka kvartalo puslapiui atverti.
 
-[Peržiūrėti animaciją kompiuteryje ir telefone](docs/transition.mp4)
+[Peržiūrėti perėjimus kompiuteryje ir telefone](docs/transition.mp4) · [Telefono ekrano vaizdai](docs/mobile.jpg)
 
-![Pradinis puslapis ir projektų panorama](docs/preview.jpg)
+![Pradinis puslapis, panorama ir kvartalo puslapis](docs/preview.jpg)
 
 ## Kaip atidaryti
 
 Atsisiųskite [index.html](index.html) per „Download raw file“ ir atidarykite naršyklėje. Visi paveikslai, šriftai ir kodas įtraukti į šį failą. Serverio, tinklo ryšio ir papildomų paketų nereikia.
 
-Užvedus pelę ant projekto, jo vaizdas išsiplečia. Telefone pirmas palietimas išplečia vaizdą, antras atidaro nuotrauką. Animaciją galima pristabdyti. Taip pat atsižvelgiama į įrenginio judesio mažinimo nuostatą.
+- `index.html#projektai` atveria panoramą. Mygtukas **Grįžti** grąžina į pradžią.
+- `index.html#projektai/gureliu-slenis` atveria kvartalo puslapį. **Mūsų projektai** grąžina į panoramą, o logotipas – į pradžią. Veikia naršyklės istorija ir tiesioginės nuorodos.
+- Galerijoje pasirinkite miniatiūrą arba naudokite rodyklių klavišus. Paspaudę didžiąją nuotrauką ją padidinsite. **Esc** užveria dialogą arba grąžina vienu lygiu atgal.
+- Animaciją galima pristabdyti. Atsižvelgiama į įrenginio judesio mažinimo nuostatą.
 
-## Turinys
+## Kaip keisti projektus
 
-- **Gurelių slėnis** – gyvenamųjų namų kvartalas.
-- **Sklypas verslui** ir **Sklypas namams** – projektų kortelės su laikinomis iliustracijomis.
-- Užbaigtų projektų archyvas paslėptas, kol nėra patvirtintų įrašų. Kontaktiniai duomenys dar nepateikti.
+Redaguokite [src/projects.json](src/projects.json). Masyvo tvarka lemia portalų eiliškumą. Po kiekvieno pakeitimo paleiskite `python3 build.py` ir kartu su šaltiniais išsaugokite atnaujintą `index.html`. Surinkimui naudojama tik standartinė „Python“ biblioteka.
 
-Prieš skelbiant svetainę reikia patikrinti nuotraukų naudojimo teises, pakeisti laikinas iliustracijas ir patvirtinti informaciją apie projektus bei kontaktus.
+1. Nukopijuokite projekto įrašą. Suteikite unikalų `slug` iš mažųjų lotyniškų raidžių, skaitmenų ir brūkšnelių. Jis tampa nuorodos `#projektai/<slug>` dalimi. Pirmiausia nustatykite `status` į `draft`.
+2. Įrašykite patvirtintus `title`, `category`, `description` ir `location`. Atnaujinkite nuotraukų šaltinį `credit`. Anksčiau patvirtinti vektoriniai užrašai parenkami pagal tekstą iš `src/lettering.json`. Naujiems pavadinimams naudojamas įtrauktas šriftas.
+3. Nuotraukas įkelkite į `assets/`. Kiekvienam `photos` įrašui nurodykite `file` (failo vardą su JPG, PNG, WebP arba AVIF plėtiniu), `size` (plotį ir aukštį pikseliais) ir `alt` (vaizdo aprašą). Keisdami nuotrauką atnaujinkite ir jos matmenis bei aprašą. Pirma nuotrauka naudojama panoramoje. Projekto `focus` parenka horizontalią iškarpos vietą nuo 0 (kairė) iki 1 (dešinė).
+4. Keiskite `status` pagal lentelę. HTML keisti nereikia.
 
-## Dizaino medžiaga
+| Būsena | Kas rodoma |
+| --- | --- |
+| `draft` | Įrašas, jo užrašai ir vaizdai neįtraukiami į galutinį failą. Taip saugomi „Sklypas verslui“ ir „Sklypas namams“. |
+| `active` | Vienas platus portalas arba du ar trys išsiplečiantys portalai. Kai jų keli, pirmas palietimas išplečia, antras atveria puslapį. |
+| `completed` | Tik patvirtintiems užbaigtiems projektams su nuotraukomis. Galima pridėti `year` ir nuotraukų `title`. Kai tokių įrašų nėra, archyvas paslėptas. |
 
-Šie pavyzdžiai atskirti nuo pagrindinio puslapio.
+Vienu metu turi būti nuo vieno iki trijų aktyvių projektų. Keičiant paskutinio aktyvaus projekto būseną reikia aktyvuoti kitą.
+
+## Kontaktai ir pasirengimas skelbti
+
+[src/contacts.json](src/contacts.json) saugomi vieši „Green Estate“ UAB kontaktai ir rekvizitai. **Susisiekti** pradiniame ir kvartalo puslapiuose atveria skiltį **Kontaktai**. Joje galima skambinti arba rašyti el. laišką. Svetainė užklausų nesiunčia.
+
+Telefoną (`phone`) ir banko sąskaitą (`iban`) įrašykite be tarpų. Skiltyje taip pat rodomi el. paštas (`email`), įmonės adresas (`address`), įmonės kodas (`companyCode`) ir PVM mokėtojo kodas (`vatCode`). Pakeitę duomenis paleiskite `python3 build.py` ir patikrinkite `python3 build.py --check`.
+
+Prieš skelbiant reikia patvirtinti abiejų nuotraukų naudojimo teises („Aruodas.lt“, skelbimas Nr. 2-1800552) arba pateikti kitas nuotraukas. Prieš aktyvuojant sklypus reikia pakeisti laikinas iliustracijas ir patvirtinti jų aprašus bei vietas.
+
+## Šaltiniai ir dizaino medžiaga
+
+| Failai | Paskirtis |
+| --- | --- |
+| `src/index.html.in`, `src/site.css`, `src/menu.js` | HTML šablonas, išdėstymas, meniu ir dialogai |
+| `src/foliage.js`, `src/sunlight.js`, `src/flight.js` | Lapijos judėjimas, apšvietimas ir kameros judėjimas |
+| `src/navigation.js` | Nuorodos, istorija ir perėjimai |
+| `src/portals.js`, `src/projects.js` | Portalų išdėstymas, projekto puslapis, galerija ir archyvas |
+
+Demonstracijos yra atskiri failai ir surenkant svetainę nekinta.
 
 - [Archyvo demonstracija](examples/archive.html) su pavyzdiniais įrašais
 - [Trys „Gurelių slėnio“ puslapio variantai](examples/gureliu-slenis.html)
 - [Pradinio puslapio eskizai 01–18](docs/home-concepts.jpg)
 - [Projektų puslapio eskizai A–R](docs/project-concepts.jpg)
 
-## Redagavimas
-
-| Failai | Paskirtis |
-| --- | --- |
-| `src/index.html.in`, `src/site.css`, `src/menu.js` | HTML šablonas, išdėstymas, meniu ir dialogai |
-| `src/foliage.js`, `src/sunlight.js` | Lapijos judėjimas ir apšvietimas |
-| `src/flight.js`, `src/navigation.js` | Kameros judėjimas, perėjimai ir grįžimas |
-| `src/portals.js`, `src/projects.js` | Projektų išdėstymas, sąveika, galerija ir archyvas |
-| `src/projects.json`, `src/portals.svg.inc` | Projektų duomenys, vektoriniai užrašai ir pradinis SVG vaizdas |
-| `assets/` | Medžio vaizdai, nuotraukos, šriftai ir svetainės piktograma |
-
-Keiskite šaltinius, tada paleiskite `python3 build.py`. Programa iš naujo sukuria `index.html`. Naudojama tik standartinė „Python“ biblioteka. Demonstraciniai HTML failai yra savarankiškos dizaino versijos ir surenkant svetainę nekinta.
-
-Keičiant projektų pavadinimus reikia atnaujinti ir vektorinius užrašus. Keičiant sklypų vaizdus išlaikykite jų proporcijas arba atnaujinkite SVG matmenis.
-
 ## Patikra
 
 - `python3 build.py --check` patikrina, ar rezultatas sutampa su šaltiniais.
-- `node tests/driver.cjs` patikrina projektų sąveiką devynių dydžių ekranuose.
-- `node tests/navigation.cjs` patikrina perėjimą abiem kryptimis, meniu, klavišus ir sumažinto judesio režimą. Tik šiam testui naudojamas `@napi-rs/canvas` (išbandyta su 0.1.100).
+- `node tests/driver.cjs` patikrina juodraščių filtravimą, archyvą ir vieno, dviejų bei trijų projektų sąveiką devynių dydžių ekranuose.
+- `node tests/navigation.cjs` patikrina perėjimą abiem kryptimis, nuorodas, meniu, klavišus ir sumažinto judesio režimą. Tik šiam testui naudojamas `@napi-rs/canvas` (išbandyta su 0.1.100).
 
 Testai imituoja naršyklės įvykius. Šriftų licencijos pateiktos [Manrope](src/OFL-Manrope.txt) ir [DM Sans](src/OFL-DM-Sans.txt) failuose.
