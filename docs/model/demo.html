@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="lt">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Green Estate · 3D demonstracija</title>
+<link rel="stylesheet" href="../../src/model/model.css">
+<style>
+  body { margin: 0; background: #0c211a; color: #f7f2dc; font: 15px/1.5 Arial, sans-serif }
+  main { width: min(1190px, 93%); margin: 0 auto; padding: 4vh 0 }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin: 0 4px 24px }
+  h1 { margin: 0; font: 36px/1.2 Georgia, serif; letter-spacing: -.045em }
+  header div { color: #c9dbc9; font-size: 13px; text-align: right }
+  header div::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #d3dd9b; margin-right: 9px }
+  footer { margin: 18px 4px; color: #bdccbf; font-size: 14px }
+  @media(max-width: 560px) {
+    main { padding: 20px 0 }
+    h1 { font-size: 24px }
+    header { margin-bottom: 16px }
+    header div { font-size: 12px }
+  }
+</style>
+<main>
+  <header><h1>Green Estate</h1><div>Bandomieji duomenys</div></header>
+  <div id="demo"></div>
+  <footer>Tai išgalvotas planas. Vilkite, kad pasuktumėte vaizdą. Mastelį keiskite ratuku arba dviem pirštais. Pasirinkite patalpą plane arba sąraše.</footer>
+</main>
+<script src="../../tests/model/fixture.js"></script>
+<script src="../../src/model/model.js"></script>
+<script>
+  const root = document.getElementById('demo');
+  function fallback() {
+    root.textContent = '3D vaizdas nepasiekiamas. Patikrinkite, ar naršyklėje veikia „WebGL“.';
+  }
+  const viewer = GEModel.mount(root, sampleModel, { onUnavailable: fallback });
+  if (!viewer) fallback();
+</script>
+</html>

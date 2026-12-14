@@ -1,0 +1,182 @@
+.ge-model {
+  --gem-ink: #19382e;
+  --gem-line: #19382e26;
+  --gem-paper: #faf9f2;
+  color-scheme: light;
+  color: var(--gem-ink);
+  background: var(--gem-paper);
+  font: 15px/1.4 "DM Sans", "Helvetica Neue", Arial, sans-serif;
+  text-align: left;
+  border-radius: 22px;
+  overflow: hidden;
+  container-type: inline-size;
+}
+.ge-model *, .ge-model *::before, .ge-model *::after { box-sizing: border-box }
+.ge-model button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  min-height: 44px;
+  border-radius: 12px;
+}
+.ge-model svg {
+  display: block;
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ge-model button:focus-visible, .ge-model canvas:focus-visible {
+  outline: 3px solid #a34a10;
+  outline-offset: -3px;
+}
+.ge-model .gem-head, .ge-model .gem-title, .ge-model .gem-levels, .ge-model .gem-tools {
+  display: flex;
+  align-items: center;
+}
+.ge-model .gem-head {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px 26px;
+  border-bottom: 1px solid var(--gem-line);
+}
+.ge-model .gem-title { gap: 12px; font-size: 19px; font-weight: 500; letter-spacing: -.035em }
+.ge-model .gem-title svg { width: 26px; height: 26px; stroke-width: 1.35 }
+.ge-model .gem-levels { border-radius: 30px; background: #e9ebe3; padding: 4px }
+.ge-model .gem-levels button { border-radius: 30px; padding: 0 23px; font-size: 14px; font-weight: 500 }
+.ge-model .gem-levels [aria-pressed=true] { background: var(--gem-ink); color: white }
+.ge-model .gem-body { display: grid; grid-template-columns: minmax(0, 1fr) clamp(265px, 28cqi, 350px) }
+.ge-model .gem-scene {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  min-height: clamp(450px, 50cqi, 650px);
+  background: radial-gradient(#2944361a .8px, transparent 1px) 50% 50% / 20px 20px,
+    radial-gradient(ellipse at 50% 45%, #f0f3ea, #dce5db);
+}
+.ge-model .gem-stage { position: relative; flex: 1; overflow: hidden }
+.ge-model canvas, .ge-model .gem-marks {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
+.ge-model canvas {
+  cursor: grab;
+  touch-action: none;
+  filter: drop-shadow(0 10px 9px #19382e2b);
+}
+.ge-model canvas:active { cursor: grabbing }
+.ge-model .gem-marks { pointer-events: none }
+.ge-model .gem-marks span {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 4px 8px;
+  min-width: 33px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  background: #fffef6e8;
+  box-shadow: 0 1px 5px #112c1e30;
+  border-radius: 15px;
+}
+.ge-model .gem-marks .gem-picked { background: var(--gem-ink); color: white }
+.ge-model .gem-tools {
+  align-self: center;
+  margin: 0 auto 22px;
+  background: var(--gem-paper);
+  border-radius: 32px;
+  padding: 4px 9px;
+  box-shadow: 0 3px 14px #19382e14;
+}
+.ge-model .gem-tools button { width: 46px; border-radius: 50% }
+.ge-model .gem-tools button:is(:nth-child(2), :nth-child(4)) { margin-right: 12px; position: relative }
+.ge-model .gem-tools button:is(:nth-child(2), :nth-child(4))::after {
+  content: "";
+  position: absolute;
+  right: -6px;
+  height: 20px;
+  width: 1px;
+  background: var(--gem-line);
+}
+.ge-model .gem-side { display: flex; flex-direction: column; padding: 30px 22px 24px; min-width: 0 }
+.ge-model .gem-label {
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  font-size: 12px;
+  font-weight: 600;
+  margin: 0 8px 14px;
+}
+.ge-model .gem-rooms { margin-bottom: auto; padding-bottom: 22px }
+.ge-model .gem-rooms button {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 10px 8px;
+  text-align: left;
+  gap: 10px;
+  min-height: 54px;
+  letter-spacing: -.015em;
+  overflow-wrap: anywhere;
+}
+.ge-model .gem-rooms span {
+  flex: none;
+  font-size: 12px;
+  line-height: 26px;
+  min-width: 38px;
+  text-align: center;
+  border: 1px solid var(--gem-line);
+  border-radius: 18px;
+}
+.ge-model .gem-rooms [aria-pressed=true] { background: #dceadf; font-weight: 600 }
+.ge-model .gem-rooms [aria-pressed=true] span { background: var(--gem-ink); color: white }
+.ge-model .gem-walls {
+  border-top: 1px solid var(--gem-line);
+  border-radius: 0;
+  font-size: 14px;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 4px 14px;
+}
+.ge-model .gem-walls::after {
+  content: "";
+  width: 40px;
+  height: 24px;
+  flex: none;
+  border-radius: 16px;
+  background: radial-gradient(circle at 12px 50%, white 8px, transparent 9px), #73837a;
+}
+.ge-model .gem-walls[aria-pressed=true]::after {
+  background: radial-gradient(circle at 28px 50%, white 8px, transparent 9px), var(--gem-ink);
+}
+.ge-model .gem-note { color: #53665b; font-size: 13px; padding: 0 4px; line-height: 1.55 }
+@media (hover: hover) {
+  .ge-model button:not([aria-pressed=true]):hover { background-color: #19382e0d }
+}
+@container (max-width: 740px) {
+  .ge-model .gem-body { grid-template-columns: minmax(0, 1fr) }
+  .ge-model .gem-scene { min-height: clamp(310px, 101cqi, 500px) }
+  .ge-model .gem-side { padding: 20px 14px }
+  .ge-model .gem-rooms { padding-bottom: 10px }
+  .ge-model .gem-rooms button { min-height: 46px; padding: 8px }
+  .ge-model .gem-label { margin-bottom: 8px }
+  .ge-model .gem-tools { margin-bottom: 12px; padding: 2px 6px }
+  .ge-model .gem-tools button { width: min(44px, 16cqi) }
+  .ge-model .gem-head { padding: 16px; justify-content: center }
+  .ge-model .gem-title { font-size: 17px }
+  .ge-model .gem-levels { width: 100% }
+  .ge-model .gem-levels button { flex: 1; padding: 0 6px }
+  .ge-model .gem-marks span { font-size: 11px; padding: 3px 5px; min-width: 26px }
+}
