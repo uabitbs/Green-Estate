@@ -1,0 +1,215 @@
+.gep {
+  --forest: #102f26;
+  --ivory: #faf6e9;
+  --gold: #d7bc87;
+  --border: #f7f1db33;
+  --edge: clamp(24px, 5vw, 100px);
+  display: grid;
+  grid-template-columns: 55% 45%;
+  grid-template-rows: auto 1fr;
+  background: radial-gradient(ellipse at 68% 0%, #214739, transparent 62%), var(--forest);
+  color: var(--ivory);
+  font: 16px/1.35 "DM Sans", "Helvetica Neue", Arial, sans-serif;
+  text-align: left;
+  container: plans / inline-size;
+  isolation: isolate;
+}
+.gep *, .gep *::before, .gep *::after { box-sizing: border-box }
+.gep button {
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  margin: 0;
+  padding: 0;
+  border: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.gep button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px }
+.gep .gep-intro, .gep .gep-schedule {
+  grid-column: 2;
+  margin-inline: var(--edge);
+  width: auto;
+  max-width: 520px;
+  position: static;
+}
+.gep .gep-intro { padding-top: clamp(42px, 8svh, 100px) }
+.gep-brand, .gep-caption {
+  text-transform: uppercase;
+  letter-spacing: .19em;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+}
+.gep-brand::before {
+  content: "";
+  margin-right: 16px;
+  width: 42px;
+  height: 1px;
+  background: currentColor;
+}
+.gep .gep-intro h2 {
+  margin: 22px 0 36px;
+  color: inherit;
+  font: normal clamp(40px, 4.65cqw, 74px)/1.07 "Iowan Old Style", "Times New Roman", serif;
+  letter-spacing: -.042em;
+}
+.gep-controls, .gep-levels, .gep .gep-switch, .gep-caption, .gep-tools, .gep-zoom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.gep-controls { gap: 12px; font-size: 14px; flex-wrap: wrap }
+.gep-levels { border: 1px solid var(--border); padding: 4px; border-radius: 40px }
+.gep-levels button { padding: 0 clamp(14px,1.9cqw,36px); height: 42px; border-radius: 32px }
+.gep-levels [aria-pressed=true] { color: var(--forest); background: var(--ivory) }
+.gep .gep-switch { gap: 10px; height: 44px }
+.gep-switch span {
+  width: 40px;
+  border-radius: 30px;
+  padding: 3px;
+  border: 1px solid var(--border);
+}
+.gep-switch span::before {
+  content: "";
+  display: block;
+  background: var(--ivory);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+}
+.gep-switch[aria-checked=true] span { background: var(--gold) }
+.gep-switch[aria-checked=true] span::before { transform: translateX(16px); background: var(--forest) }
+.gep .gep-schedule { padding-block: 48px 56px }
+.gep-caption { padding-bottom: 16px; font-size: 10px }
+.gep-rooms { border-top: 1px solid var(--border) }
+.gep-rooms button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: clamp(10px,1.2cqw,24px);
+  align-items: center;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  padding: 14px 0;
+  min-height: 64px;
+  font-size: clamp(14px,1.3cqw,18px);
+}
+.gep-id {
+  display: grid;
+  place-items: center;
+  border: 1px solid #faf6e957;
+  border-radius: 50%;
+  font-size: 12px;
+  width: 34px;
+  height: 34px;
+}
+.gep-area { white-space: nowrap; font-size: .94em; font-variant-numeric: tabular-nums }
+.gep-rooms [aria-pressed=true] { color: var(--gold) }
+.gep-rooms [aria-pressed=true] .gep-id { background: var(--gold); border-color: transparent; color: var(--forest) }
+.gep-paper {
+  position: relative;
+  grid-row: 1 / 3;
+  grid-column: 1;
+  background: radial-gradient(#8f896d25 .8px, transparent .95px) center / 19px 19px, #f3f1e9;
+  color: var(--forest);
+  min-height: clamp(680px,100svh,1020px);
+}
+.gep-scroll {
+  position: absolute;
+  inset: 3% 3% 9%;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #9eac9d transparent;
+  user-select: none;
+}
+.gep-art { margin: auto }
+.gep .gep-drawing {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  filter: drop-shadow(4px 10px 12px #4c48351a);
+}
+.gep-bare .gep-furniture { display: none }
+.gep-target { fill: transparent; cursor: pointer; outline: none }
+.gep-target[aria-pressed=true] { fill: #62795144; stroke: #516740; stroke-width: 48 }
+.gep-target:focus-visible { stroke: #164a36; stroke-width: 66; stroke-dasharray: 100 48 }
+.gep-pin { pointer-events: none; color: var(--forest) }
+.gep-pin circle { stroke: var(--ivory); stroke-width: 24 }
+.gep-pin text { fill: white; font-family: Arial, sans-serif; font-weight: 500 }
+.gep-pin.gep-active { color: var(--gold) }
+.gep-pin.gep-active circle { stroke: var(--forest) }
+.gep-pin.gep-active text { fill: var(--forest); font-weight: bold }
+.gep-large, .gep-large .gep-target { cursor: grab }
+.gep-large:active, .gep-large .gep-target:active { cursor: grabbing }
+.gep-tools { position: absolute; inset: auto 5% 3%; gap: 16px }
+.gep-zoom {
+  background: #fffef9;
+  border: 1px solid #23362e24;
+  border-radius: 32px;
+  box-shadow: 0 4px 16px #3332200a;
+}
+.gep-zoom button { display: grid; place-items: center; width: 46px; height: 44px; border-radius: 32px }
+.gep-zoom svg { width: 18px; height: 18px }
+.gep-zoom button:disabled { opacity: .35; cursor: default }
+.gep-scale {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  position: relative;
+  height: 22px;
+  border-bottom: 1px solid;
+  font-size: 11px;
+}
+.gep-scale span { position: absolute; bottom: 5px }
+.gep-scale span:nth-child(2) { left: 50%; transform: translateX(-50%) }
+.gep-scale span:last-child { right: 0 }
+.gep-scale::after {
+  content: "";
+  position: absolute;
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+  border: 1px solid currentColor;
+}
+@media (hover:hover) {
+  .gep-rooms button:hover, .gep-levels [aria-pressed=false]:hover { color: var(--gold) }
+  .gep-zoom button:enabled:hover { background: #e4e6d9 }
+  .gep-target[aria-pressed=false]:hover { fill: #43654826 }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .gep-target, .gep-pin, .gep button, .gep-switch span::before { transition: fill .2s, color .2s, background-color .2s, transform .2s }
+}
+@container plans (max-width: 970px) {
+  .gep .gep-intro, .gep .gep-schedule { margin-inline: 3cqw }
+  .gep-levels button { padding-inline: 12px }
+}
+@container plans (max-width: 760px) {
+  .gep .gep-intro, .gep .gep-schedule, .gep-paper { grid-column: 1 / -1; grid-row: auto }
+  .gep .gep-intro, .gep .gep-schedule { margin-inline: 5cqw; max-width: none }
+  .gep .gep-intro { padding: 25px 0 18px }
+  .gep-brand { font-size: 10px }
+  .gep-brand::before { width: 28px; margin-right: 10px }
+  .gep .gep-intro h2 { font-size: clamp(33px,9cqw,44px); margin: 12px 0 18px }
+  .gep-controls { font-size: 13px; gap: 6px }
+  .gep-levels { padding: 3px }
+  .gep-levels button { height: 38px; padding-inline: clamp(10px,4cqw,24px) }
+  .gep-paper { min-height: clamp(442px,132cqw,690px) }
+  .gep-scroll { inset: 3% 2% 12% }
+  .gep-tools { bottom: 2% }
+  .gep .gep-schedule { padding: 24px 0 32px }
+  .gep-rooms button { min-height: 55px; padding: 10px 0; font-size: 15px }
+  .gep-id { width: 32px; height: 32px; font-size: 11px }
+}
+.gep .gep-tools [hidden] { display: none }
+.gep-zoom { flex: none }
+.gep-picked { font-size: 15px; font-weight: 500; text-wrap: balance }
+@container plans (max-width: 760px) {
+  .gep-picked { font-size: 13px }
+  .gep-zoom button { width: 44px }
+}
