@@ -1,0 +1,53 @@
+  <section id="units" hidden aria-labelledby="unitsTitle">
+    <div class="unit-picker">
+      <p class="unit-kicker">Gurelių slėnis</p>
+      <h3 id="unitsTitle">Pasirinkite būstą</h3>
+      <fieldset>
+        <legend>Namas</legend>
+        <div class="unit-options">
+          <label><input type="radio" name="house" value="KR45" checked><span>KR45</span></label>
+          <label><input type="radio" name="house" value="KR47"><span>KR47</span></label>
+          <label><input type="radio" name="house" value="KR49"><span>KR49</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Butas</legend>
+        <div class="unit-options">
+          <label><input type="radio" name="flat" value="1" checked><span>1</span></label>
+          <label><input type="radio" name="flat" value="2"><span>2</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Aukštas</legend>
+        <div class="unit-options">
+          <label><input type="radio" name="level" value="1" checked><span>1 aukštas</span></label>
+          <label><input type="radio" name="level" value="2"><span>2 aukštas</span></label>
+        </div>
+      </fieldset>
+    </div>
+    <div class="unit-summary">
+      <div class="unit-heading">
+        <div>
+          <p class="unit-kicker">Būsto kodas</p>
+          <output id="unitCode"></output>
+        </div>
+        <svg viewBox="0 0 100 88" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+          <path d="M5 59 50 36 95 59 50 82Z"/>
+          <path d="M5 29 50 6 95 29 50 52Z"/>
+        </svg>
+      </div>
+      <div class="unit-rooms">
+        <h4 id="unitRoomsTitle"></h4>
+        <p id="unitNotice" role="status"></p>
+        <ul id="unitRooms" aria-labelledby="unitRoomsTitle"></ul>
+      </div>
+      <button id="unitContact" data-do="contact" aria-haspopup="dialog">Susisiekti dėl šio būsto <span aria-hidden="true">↗</span></button>
+    </div>
+    <div id="unitViews" hidden>
+      <div id="unitModes" role="group" aria-label="Plano rodinys">
+        <button data-view="2D">2D planas</button>
+        <button data-view="3D">3D vaizdas</button>
+      </div>
+      <div id="unitViewer"></div>
+    </div>
+  </section>

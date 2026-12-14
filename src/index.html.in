@@ -8,7 +8,7 @@
 <title>Green Estate — Kuriame erdves gyvenimui.</title>
 <link rel="icon" href="data:image/svg+xml;base64,{{base64:assets/favicon.svg}}">
 <style>
-{{src/site.css}}</style></head>
+{{src/site.css}}{{units:styles}}</style></head>
 <body>
 <main>
 <div class="land" aria-hidden="true"><div class="forest"><img id="photo" alt="" width="1586" height="992" src="data:image/png;base64,{{base64:assets/oak.png}}"><canvas hidden id="light" width="1586" height="992"></canvas></div></div>
@@ -43,7 +43,7 @@
       <h2 tabindex="-1" id="detailTitle"></h2>
       <p id="description"></p>
       <p id="location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span></span></p>
-      <button data-do="contact" aria-haspopup="dialog">Susisiekti <span aria-hidden="true">↗</span></button>
+      <button data-do="contact" aria-haspopup="dialog">Susisiekti <span aria-hidden="true">↗</span></button>{{units:jump}}
     </div>
     <section class="shots" aria-label="Galerija">
       <button id="zoomShot" aria-label="Padidinti nuotrauką" aria-haspopup="dialog">
@@ -52,7 +52,7 @@
       </button>
       <div class="thumbnails"><span>Galerija</span><div id="thumbs"></div></div>
     </section>
-  </div>
+  </div>{{units:selector}}
 </article>
 
 <button type="button" id="motion" hidden aria-label="Pristabdyti animaciją"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#14231e" fill-opacity=".72" stroke="#fff3d4" stroke-opacity=".65"/><path class="stop" d="M20.5 17V31 M27.5 17V31" stroke="#fff3d4" stroke-width="2.1"/><path class="go" d="M19 15L33 24L19 33Z" fill="#fff3d4"/></svg></button>
@@ -76,4 +76,4 @@
 <script>
 const contacts={{src/contacts.json}};
 {{src/menu.js}}{{src/foliage.js}}{{src/sunlight.js}}{{src/flight.js}}{{src/portals.js}}{{src/projects.js}}const review=setupReview(projectScenes({{src/projects.json}}));
-{{src/navigation.js}}</script><template>{{src/OFL-Manrope.txt}}</template><template>{{src/OFL-DM-Sans.txt}}</template></body></html>
+{{src/navigation.js}}</script>{{units:scripts}}<template>{{src/OFL-Manrope.txt}}</template><template>{{src/OFL-DM-Sans.txt}}</template></body></html>
