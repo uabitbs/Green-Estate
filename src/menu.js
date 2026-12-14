@@ -5,12 +5,28 @@ const dlg=document.querySelector('dialog'),info={
  contact:['Kontaktai',contacts.email||contacts.phone?'':'Kontaktiniai duomenys dar nepaskelbti.']
 };
 const channels=dlg.querySelector('#contacts');
-for(const [prefix,value] of [['mailto:',contacts.email],['tel:',contacts.phone]]){
+for(const [prefix,value] of [['tel:',contacts.phone],['mailto:',contacts.email]]){
  if(!value)continue;
  const link=document.createElement('a');
- link.href=prefix+value.trim();link.textContent=value;
+ link.href=prefix+value.trim();
+ link.textContent=prefix==='tel:'?value.replace(/^(\+370)(\d{3})(\d{5})$/,'$1 $2 $3'):value;
  channels.append(link)
 }
+const companyInfo=document.createElement('dl');
+for(const [label,value] of [
+ ['Adresas',contacts.address],
+ ['Įmonės kodas',contacts.companyCode],
+ ['PVM mokėtojo kodas',contacts.vatCode],
+ ['Banko sąskaita (IBAN)',contacts.iban?.replace(/(.{4})(?=.)/g,'$1 ')]
+]){
+ if(!value)continue;
+ const term=document.createElement('dt'),description=document.createElement('dd');
+ term.textContent=label;
+ description.textContent=value;
+ companyInfo.append(term);
+ companyInfo.append(description)
+}
+if(companyInfo.children.length)channels.append(companyInfo);
 function show(key){
  if(key==='projects'){window.enterCube();return}
  const [title,copy]=info[key];dlg.querySelector('h2').textContent=title;

@@ -174,7 +174,10 @@ nav button::after{content:"↗";margin-right:5px}
 #picture button[hidden]{display:none}
 
 
-#contacts a{display:block;color:#ffda99;font-size:19px;padding:0 0 22px;overflow-wrap:anywhere}
+#contacts a{display:block;width:fit-content;max-width:100%;color:#ffda99;font-size:clamp(17px,5vw,19px);line-height:1.45;padding:8px 0;text-underline-offset:4px;overflow-wrap:anywhere}
+#contacts dl{margin:14px 0 22px;border-top:1px solid #fff3d42e;line-height:1.45}
+#contacts dt{margin-top:13px;font-size:13px;color:#f5efdcbf}
+#contacts dd{margin:2px 0 0;font-size:16px;overflow-wrap:anywhere}
 #detail{
  position:absolute;inset:0;z-index:6;overflow:auto;overscroll-behavior:contain;
  background:radial-gradient(ellipse at 79% 44%,#203423,transparent 58%),#051711;
@@ -299,7 +302,7 @@ nav button::after{content:"↗";margin-right:5px}
 </dialog>
 
 <script>
-const contacts={"email":"","phone":""};
+const contacts={"email":"tiekimas@greenestate.lt","phone":"+37068213222","address":"S. Žukausko g. 17-37, LT-08234 Vilnius","companyCode":"307502485","vatCode":"LT100019256610","iban":"LT177290099016923142"};
 const dlg=document.querySelector('dialog'),info={
  menu:['Meniu',''], projects:['Mūsų projektai',''],
  about:['Apie mus','„Green Estate“ – nekilnojamojo turto vystymo įmonė. Lietuvoje patys statome ir parduodame namus. Apie būsimus namus galite pasikalbėti tiesiogiai su mumis.'],
@@ -307,12 +310,28 @@ const dlg=document.querySelector('dialog'),info={
  contact:['Kontaktai',contacts.email||contacts.phone?'':'Kontaktiniai duomenys dar nepaskelbti.']
 };
 const channels=dlg.querySelector('#contacts');
-for(const [prefix,value] of [['mailto:',contacts.email],['tel:',contacts.phone]]){
+for(const [prefix,value] of [['tel:',contacts.phone],['mailto:',contacts.email]]){
  if(!value)continue;
  const link=document.createElement('a');
- link.href=prefix+value.trim();link.textContent=value;
+ link.href=prefix+value.trim();
+ link.textContent=prefix==='tel:'?value.replace(/^(\+370)(\d{3})(\d{5})$/,'$1 $2 $3'):value;
  channels.append(link)
 }
+const companyInfo=document.createElement('dl');
+for(const [label,value] of [
+ ['Adresas',contacts.address],
+ ['Įmonės kodas',contacts.companyCode],
+ ['PVM mokėtojo kodas',contacts.vatCode],
+ ['Banko sąskaita (IBAN)',contacts.iban?.replace(/(.{4})(?=.)/g,'$1 ')]
+]){
+ if(!value)continue;
+ const term=document.createElement('dt'),description=document.createElement('dd');
+ term.textContent=label;
+ description.textContent=value;
+ companyInfo.append(term);
+ companyInfo.append(description)
+}
+if(companyInfo.children.length)channels.append(companyInfo);
 function show(key){
  if(key==='projects'){window.enterCube();return}
  const [title,copy]=info[key];dlg.querySelector('h2').textContent=title;

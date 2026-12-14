@@ -62,6 +62,29 @@ async function run() {
 
   if (scenario === 'project') {
     home();
+    const contacts = require('../src/contacts.json');
+    function checkContacts() {
+      node('.contact').fire('click');
+      assert(node('dialog').open && !node('#contacts').hidden);
+      const fields = node('#contacts').children;
+      const links = fields.filter(field => field.href).map(field => field.href);
+      assert.deepEqual(links, [
+        ...(contacts.phone ? ['tel:' + contacts.phone] : []),
+        ...(contacts.email ? ['mailto:' + contacts.email] : [])
+      ]);
+      const details = fields.find(field => !field.href);
+      const values = (details?.children || []).filter((_, i) => i % 2).map(item => item.textContent);
+      assert.deepEqual(values, [
+        contacts.address, contacts.companyCode, contacts.vatCode,
+        contacts.iban?.match(/.{1,4}/g)?.join(' ')
+      ].filter(Boolean));
+      node('#close').fire('click');
+      assert(!node('dialog').open);
+    }
+    checkContacts();
+    node('.about').fire('click');
+    assert(node('#contacts').hidden);
+    node('#close').fire('click');
     assert(!node('design').svg);
     node('.projects').fire('click');
     if (!reduce) {
@@ -81,6 +104,7 @@ async function run() {
     assert.equal(d.location.hash, '#projektai/gureliu-slenis');
     assert(!node('detail').hidden);
     assert(node('inside').inert);
+    checkContacts();
     node('zoomShot').onclick();
     assert(node('picture').open);
     key('Escape');

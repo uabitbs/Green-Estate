@@ -34,9 +34,11 @@ Vienu metu turi būti nuo vieno iki trijų aktyvių projektų. Keičiant paskuti
 
 ## Kontaktai ir pasirengimas skelbti
 
-[src/contacts.json](src/contacts.json) įrašykite patvirtintą el. pašto adresą į `email` ir telefono numerį su šalies kodu į `phone`. Po surinkimo **Susisiekti** rodys atitinkamas `mailto:` ir `tel:` nuorodas. Kol abu laukai tušti, rodomas pranešimas, kad kontaktai dar nepaskelbti. Svetainė užklausų nesiunčia.
+[src/contacts.json](src/contacts.json) saugomi vieši „Green Estate“ UAB kontaktai ir rekvizitai. **Susisiekti** pradiniame ir kvartalo puslapiuose atveria skiltį **Kontaktai**. Joje galima skambinti arba rašyti el. laišką. Svetainė užklausų nesiunčia.
 
-Prieš skelbiant reikia gauti kontaktus ir patvirtinti abiejų nuotraukų naudojimo teises („Aruodas.lt“, skelbimas Nr. 2-1800552) arba pateikti kitas nuotraukas. Prieš aktyvuojant sklypus reikia pakeisti laikinas iliustracijas ir patvirtinti jų aprašus bei vietas.
+Telefoną (`phone`) ir banko sąskaitą (`iban`) įrašykite be tarpų. Skiltyje taip pat rodomi el. paštas (`email`), įmonės adresas (`address`), įmonės kodas (`companyCode`) ir PVM mokėtojo kodas (`vatCode`). Pakeitę duomenis paleiskite `python3 build.py` ir patikrinkite `python3 build.py --check`.
+
+Prieš skelbiant reikia patvirtinti abiejų nuotraukų naudojimo teises („Aruodas.lt“, skelbimas Nr. 2-1800552) arba pateikti kitas nuotraukas. Prieš aktyvuojant sklypus reikia pakeisti laikinas iliustracijas ir patvirtinti jų aprašus bei vietas.
 
 ## Šaltiniai ir dizaino medžiaga
 

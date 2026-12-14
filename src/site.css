@@ -164,7 +164,10 @@ nav button::after{content:"↗";margin-right:5px}
 #picture button[hidden]{display:none}
 
 
-#contacts a{display:block;color:#ffda99;font-size:19px;padding:0 0 22px;overflow-wrap:anywhere}
+#contacts a{display:block;width:fit-content;max-width:100%;color:#ffda99;font-size:clamp(17px,5vw,19px);line-height:1.45;padding:8px 0;text-underline-offset:4px;overflow-wrap:anywhere}
+#contacts dl{margin:14px 0 22px;border-top:1px solid #fff3d42e;line-height:1.45}
+#contacts dt{margin-top:13px;font-size:13px;color:#f5efdcbf}
+#contacts dd{margin:2px 0 0;font-size:16px;overflow-wrap:anywhere}
 #detail{
  position:absolute;inset:0;z-index:6;overflow:auto;overscroll-behavior:contain;
  background:radial-gradient(ellipse at 79% 44%,#203423,transparent 58%),#051711;
